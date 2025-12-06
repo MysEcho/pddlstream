@@ -1,20 +1,22 @@
 from __future__ import print_function
 
-from .miscUtil import prettyString, makeDiag, argmaxWithVal
-from . import miscUtil
-
+import copy
+import math
+import operator
+import operator as op
+import random
 from functools import reduce
 from itertools import product
-from numpy import exp, linalg, complex128, identity, mat, prod, zeros, mod
-import random
-import operator as op
-import copy
-import scipy.stats
-import scipy.special as ss
-import scipy.stats as stats
-import operator
+
 import numpy as np
-import math
+import scipy.special as ss
+import scipy.stats
+import scipy.stats as stats
+from numpy import asmatrix as mat
+from numpy import complex128, exp, identity, linalg, mod, prod, zeros
+
+from . import miscUtil
+from .miscUtil import argmaxWithVal, makeDiag, prettyString
 
 
 # Think of this as a mixture of a distribution and something like a uniform,
@@ -1083,8 +1085,8 @@ def regressGaussianPNM(epsr, obsSigma, delta):
     part2 = (delta ** 2) / (2 * obsSigma ** 2)
     if ei2 < part2:
         return .99999999
-    if pnmr > .99999999:
-        raw_input("Erfinv argument too big")
+    # if pnmr > .99999999:
+    #     raw_input("Erfinv argument too big")
     return 1 - ss.erf(math.sqrt(ei2 - part2))
 
 
